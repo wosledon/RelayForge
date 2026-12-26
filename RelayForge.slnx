@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RelayForge/RelayForge.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RelayForge.Tests/RelayForge.Tests.csproj" />
+  </Folder>
+</Solution>

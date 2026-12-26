@@ -1,0 +1,12 @@
+**/bin
+**/obj
+**/node_modules
+**/dist
+artifacts
+.git
+.relayforge
+.env
+.env.*
+**/secrets.json
+*.user
+*.suo

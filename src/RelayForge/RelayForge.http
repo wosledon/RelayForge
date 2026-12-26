@@ -1,0 +1,24 @@
+@RelayForge_HostAddress = http://127.0.0.1:5087
+@AdminToken = replace-after-login
+@GatewayKey = replace-after-creating-a-key
+
+### Health
+GET {{RelayForge_HostAddress}}/health/ready
+Accept: application/json
+
+### Admin login
+POST {{RelayForge_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{"username":"admin","password":"replace-after-bootstrap"}
+
+### OpenAI-compatible models
+GET {{RelayForge_HostAddress}}/v1/models
+Authorization: Bearer {{GatewayKey}}
+
+### Chat completion
+POST {{RelayForge_HostAddress}}/v1/chat/completions
+Authorization: Bearer {{GatewayKey}}
+Content-Type: application/json
+
+{"model":"openai/gpt-4.1","messages":[{"role":"user","content":"hello"}]}

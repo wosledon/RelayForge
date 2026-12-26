@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="11.0.1" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
+    <PackageReference Include="Yarp.ReverseProxy" Version="2.3.0" />
+  </ItemGroup>
+
+  <Target Name="BuildFrontend" BeforeTargets="Publish" Condition="'$(SkipFrontendBuild)' != 'true' and Exists('..\RelayForge.Web\package.json')">
+    <Exec Command="npm install" WorkingDirectory="..\RelayForge.Web" />
+    <Exec Command="npm run build" WorkingDirectory="..\RelayForge.Web" />
+  </Target>
+
+  <Target Name="CopyFrontendToOutput" AfterTargets="Build" Condition="Exists('..\RelayForge.Web\dist\index.html')">
+    <ItemGroup>
+      <FrontendFiles Include="..\RelayForge.Web\dist\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FrontendFiles)" DestinationFolder="$(OutDir)wwwroot\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+  <Target Name="CopyFrontendToPublish" AfterTargets="Publish" Condition="Exists('..\RelayForge.Web\dist\index.html')">
+    <ItemGroup>
+      <FrontendPublishFiles Include="..\RelayForge.Web\dist\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FrontendPublishFiles)" DestinationFolder="$(PublishDir)wwwroot\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

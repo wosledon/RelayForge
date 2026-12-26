@@ -1,0 +1,14 @@
+services:
+  relayforge:
+    build: .
+    ports:
+      - "5087:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__RelayForge: ${ConnectionStrings__RelayForge:?Set ConnectionStrings__RelayForge}
+      Security__EncryptionKey: ${Security__EncryptionKey:?Set Security__EncryptionKey}
+      Security__ApiKeyPepper: ${Security__ApiKeyPepper:?Set Security__ApiKeyPepper}
+      Security__JwtSigningKey: ${Security__JwtSigningKey:?Set Security__JwtSigningKey}
+      Security__AdminBootstrapUsername: ${Security__AdminBootstrapUsername:-admin}
+      Security__AdminBootstrapPassword: ${Security__AdminBootstrapPassword:?Set Security__AdminBootstrapPassword}
+    restart: unless-stopped
